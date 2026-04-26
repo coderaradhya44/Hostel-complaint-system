@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Submit Complaint</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <div class="logo"> Complaint Portal</div>
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/submit" class="active">Submit Complaint</a></li>
+        <li><a href="/track">Track Status</a></li>
+        <li><a href="/admin">Admin</a></li>
+        <li><button id="themeToggle">🌙</button></li>
+    </ul>
+    
+</nav>
+
+<div class="container">
+
+    <form id="complaintForm" enctype="multipart/form-data">
+        <label>Student Name</label>
+        <input type="text" name="student_name" required>
+
+        <label>Select Hostel</label>
+        <select name="hostel" required>
+            <option value="">Choose a Hostel</option>
+            <option value="Einstein Hall">Einstein Hall</option>
+            <option value="Chanakya Hall">Chanakya Hall</option>
+            <option value="Ivory Hall">Ivory Hall</option>
+            <option value="Rosewood Hall">Rosewood Hall</option>
+        </select>
+
+        <label>Room Number</label>
+        <input type="text" name="room_number" required>
+
+        <label>Issue Description</label>
+        <textarea name="issue" required></textarea>
+
+        <label>Upload Image (optional)</label>
+        <input type="file" name="image">
+
+        <button type="submit" class="btn">Submit</button>
+    </form>
+
+    <p id="msg"></p>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

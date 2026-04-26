@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<nav>
+    <div class="logo">Admin Dashboard</div>
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><button id="themeToggle">🌙</button></li>
+        <li><button class="btn" onclick="logout()">Logout</button></li>
+    </ul>
+    
+</nav>
+
+<div class="container">
+
+    <h2>Complaints Overview</h2>
+
+    <!-- Search + Filter -->
+    <div class="filters">
+        <input type="text" id="searchInput" placeholder="Search by name/issue">
+        <select id="statusFilter">
+            <option value="">All Status</option>
+            <option value="Pending">Pending</option>
+            <option value="Resolved">Resolved</option>
+            <option value="Rejected">Rejected</option>
+        </select>
+        <button class="btn" onclick="fetchComplaints()">Apply</button>
+        <button class="btn" onclick="exportExcel()">Export Excel</button>
+    </div>
+
+    <table id="complaintTable">
+        <thead>
+            <tr>
+                <th>ID</th><th>Name</th><th>Hostel</th><th>Room</th><th>Issue</th><th>Photos</th><th>Current Status</th><th>Status</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <h3>Complaint Status Chart</h3>
+    <canvas id="statusChart"></canvas>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,474 @@
+/* ============================
+   GLOBAL STYLING
+============================ */
+body {
+    font-family: "Poppins", sans-serif;
+    background: #f4f7fa;
+    margin: 0;
+    padding: 0;
+    color: #2c3e50;
+    animation: fadeIn 0.5s ease-in-out;
+}
+form {
+    background-color: #f2f2f2bc; /* Light grey hex code */
+    padding: 20px;             /* Space between the edge and your content */
+    border-radius: 8px;        /* Softens the corners */
+    border: 1px solid #e0e0e0; /* Optional: adds a thin border for definition */
+    max-width: 500px;          /* Prevents the form from stretching too wide */
+    margin: 20px auto;         /* Centers the form on the page */
+}
+h1 {
+    font-size: 80px;
+}
+
+h1, h2, h3, h4 {
+    font-weight: 600;
+}
+
+/* Smooth fade animation */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ============================
+   NAVBAR
+============================ */
+.navbar {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    padding: 16px 32px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    animation: slideDown 0.6s ease;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-20px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+}
+
+.navbar-brand {
+    font-size: 24px;
+    color: white !important;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* ============================
+   BUTTONS
+============================ */
+.btn-primary {
+    background: #3498db !important;
+    border: none;
+    transition: 0.3s;
+    border-radius: 8px;
+}
+
+.btn-primary:hover {
+    background: #1f78b4 !important;
+    transform: scale(1.05);
+}
+
+/* ============================
+   INPUT FIELDS
+============================ */
+input, select, textarea {
+    border-radius: 8px !important;
+    border: 1px solid #ccd6dd !important;
+    transition: 0.2s;
+    padding: 10px !important;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #3498db !important;
+    box-shadow: 0 0 8px rgba(52,152,219,0.4);
+}
+
+/* ============================
+   CARDS
+============================ */
+.card {
+    border-radius: 14px !important;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* ============================
+   LANDING PAGE
+============================ */
+.landing-title {
+    font-size: 44px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.landing-subtext {
+    font-size: 18px;
+    color: #555;
+    margin-top: 10px;
+}
+/* ---------- Compatibility styles for templates ---------- */
+
+/* Basic navbar styles when <nav> is used without .navbar class */
+nav, .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    padding: 16px 32px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav .logo, .navbar-brand {
+    color: #fff;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.5px;
+    margin-right: auto;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+nav ul li { display: inline-block; }
+
+nav ul li a, nav ul li button {
+    color: #ecf0f1;
+    text-decoration: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+nav ul li a:hover, nav ul li button:hover {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+nav ul li a.active {
+    background: #3498db;
+    color: #fff;
+}
+
+nav ul li button#themeToggle {
+    font-size: 18px;
+    padding: 6px 10px;
+    margin-left: 8px;
+}
+
+/* Generic button */
+.btn, button.btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: none;
+    background: #3498db;
+    color: #fff;
+    cursor: pointer;
+    transition: transform .12s ease, background .12s ease;
+}
+.btn:hover { transform: translateY(-2px); background: #1f78b4; }
+
+/* Container helpers */
+.container { max-width: 980px; margin: 28px auto; padding: 0 18px; }
+.container.small { max-width: 420px; }
+
+/* Hero/landing */
+.hero, .landing { padding: 40px 18px; text-align: center; }
+
+/* Forms */
+label { display:block; margin-top:12px; margin-bottom:6px; font-weight:600; }
+input[type="text"], input[type="password"], textarea, select { width:100%; box-sizing:border-box; }
+
+/* Tables */
+#complaintTable { 
+    width: 100%; 
+    border-collapse: separate; 
+    border-spacing: 0;
+    margin-top: 12px; 
+    background-color: rgba(255, 255, 255, 0.736); 
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+#complaintTable th { background-color: #f1f4f8; font-weight: 700; color: #2c3e50; }
+#complaintTable th, #complaintTable td { padding: 15px; border-bottom: 1px solid #e6eef5; text-align: left; }
+#complaintTable tr:last-child td { border-bottom: none; }
+
+.view-link {
+    color: #3498db;
+    text-decoration: none;
+    font-weight: 600;
+}
+.view-link:hover { text-decoration: underline; }
+
+/* Cards used in track results */
+.card { background: #fff; padding: 14px; border-radius: 10px; margin-bottom: 12px; }
+
+/* Dark mode */
+.dark-mode { background: #0f1720; color: #e6eef5; }
+.dark-mode nav { background: #0b1220; }
+
+/* Small utility */
+.text-center { text-align:center; }
+
+
+.landing-btn {
+    margin-top: 30px;
+    padding: 12px 30px;
+    font-size: 18px;
+}
+
+/* ============================
+   TRACKING PAGE
+============================ */
+.status-box {
+    padding: 15px;
+    border-radius: 12px;
+    background: white;
+    margin-bottom: 15px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.status-pending { border-left: 6px solid #e74c3c; }
+.status-progress { border-left: 6px solid #f1c40f; }
+.status-resolved { border-left: 6px solid #2ecc71; }
+
+/* ============================
+   ADMIN PANEL
+============================ */
+.status-select {
+    border-radius: 6px !important;
+    padding: 6px 10px;
+    border: 1px solid #ccd6dd;
+    background-color: #fff;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.card button {
+    width: 100%;
+    border-radius: 6px;
+}
+
+#statusChart {
+    max-width: 320px;
+    max-height: 320px;
+    margin: 30px auto;
+    display: block;
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================
+   FOOTER
+============================ */
+footer {
+    background: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    margin-top: 30px;
+    font-size: 14px;
+}
+
+/* ============================
+   MOBILE RESPONSIVE
+============================ */
+@media (max-width: 768px) {
+    .landing-title {
+        font-size: 32px;
+    }
+    
+    nav, .navbar {
+        padding: 12px 16px;
+        flex-wrap: wrap;
+    }
+    
+    nav .logo, .navbar-brand {
+        font-size: 18px;
+    }
+    
+    nav ul {
+        gap: 4px;
+        margin-top: 10px;
+        width: 100%;
+    }
+    
+    nav ul li a, nav ul li button {
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+}
+
+/* ============================
+   WARDENS SECTION
+============================ */
+.wardens-section {
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+    border-radius: 12px;
+    margin: 40px 0;
+}
+
+.wardens-section h2 {
+    text-align: center;
+    font-size: 32px;
+    color: #2c3e50;
+    margin-bottom: 40px;
+    font-weight: 700;
+}
+
+.wardens-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.warden-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border-left: 5px solid #3498db;
+}
+
+.warden-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    border-left-color: #2980b9;
+}
+
+.warden-card h3 {
+    color: #2c3e50;
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.warden-card p {
+    margin: 10px 0;
+    font-size: 15px;
+    color: #555;
+}
+
+.warden-card a {
+    color: #3498db;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.warden-card a:hover {
+    color: #2980b9;
+    text-decoration: underline;
+}
+
+/* Dark mode styling for wardens section */
+body.dark-mode .wardens-section {
+    background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%);
+}
+
+body.dark-mode .warden-card {
+    background: #2a2a2a;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .warden-card h3,
+body.dark-mode .warden-card p {
+    color: #ecf0f1;
+}
+
+body.dark-mode .warden-card p {
+    color: #bdc3c7;
+}
+
+@media (max-width: 768px) {
+    .wardens-section {
+        padding: 40px 15px;
+        margin: 20px 0;
+    }
+
+    .wardens-section h2 {
+        font-size: 24px;
+        margin-bottom: 25px;
+    }
+
+    .wardens-grid {
+        gap: 15px;
+    }
+
+    .warden-card {
+        padding: 18px;
+    }
+
+    .warden-card h3 {
+        font-size: 18px;
+    }
+
+    .warden-card p {
+        font-size: 14px;
+    }
+}
+body {
+  background-image: url('https://media.collegedekho.com/media/img/institute/crawled_images/None/Use_This_Image_on_main_page_3.jpg?width=640');
+  background-size: cover;
+  background-position: center;
+}
+.crop-container {
+    position: absolute; /* Takes it out of the normal layout flow */
+    top: 20px;          /* Distance from the top */
+    right: 20px;        /* Distance from the right */
+    z-index: 1000;      /* Ensures it stays on top of other elements */
+}
+
+.crop-container img {
+    width: 150px;       /* Adjust this size to fit your logo */
+    height: auto;       /* Maintains the aspect ratio so it doesn't look stretched */
+    display: block;
+}
+.crop-container {
+    position: fixed; /* Instead of absolute */
+    top: 20px;
+    right: 20px;
+}
+.crop-container {
+    width: 100px;
+    height: 100px;
+    overflow: hidden; /* This "cuts off" anything outside the box */
+    border-radius: 50%; /* Makes the crop a perfect circle */
+}
+
+.crop-container img {
+    width: 100%; /* Scales image to the container */
+    height: auto;
+}

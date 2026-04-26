@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Submit Feedback</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="logo">Hostel Feedback</div>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/track">Track Issue</a></li>
+        </ul>
+    </nav>
+
+    <div class="container small">
+        <div class="card">
+            <h2 class="text-center">Issue Feedback</h2>
+            <p class="text-center">Please provide feedback for resolved issues only.</p>
+            <form id="feedbackForm">
+                <label>Complaint ID (e.g., CMP-2024...)</label>
+                <input type="text" id="fb_complaint_id" placeholder="Enter your Complaint ID" required>
+                
+                <label>Rating (1-5)</label>
+                <select id="fb_rating" required>
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Very Good</option>
+                    <option value="3">3 - Good</option>
+                    <option value="2">2 - Fair</option>
+                    <option value="1">1 - Poor</option>
+                </select>
+
+                <label>Comments</label>
+                <textarea id="fb_comments" rows="4" placeholder="How was the resolution process?" required></textarea>
+                
+                <button type="submit" class="btn" style="width:100%; margin-top:20px;">Submit Feedback</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

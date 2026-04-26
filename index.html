@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hostel Complaint System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/submit">Submit Complaint</a></li>
+            <li><a href="/track">Track Status</a></li>
+            <li><a href="/admin">Admin</a></li>
+            <li><button id="themeToggle">🌙</button></li>
+        </ul>
+        <div class="crop-container">
+             <img src="https://tse1.mm.bing.net/th/id/OIP.W9yoPj5lHYV8xgw4l6JQtQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3">
+        </div>
+    </nav>
+
+
+<header class="hero">
+    <h1>CGC University</h1>
+    <h2>HostelMate</h2>
+    <p>Submit your issues safely, quickly, and get updates instantly.</p>
+    <a href="/submit" class="btn">Submit Complaint</a>
+</header>
+
+
+<div class="container">
+    <section class="wardens-section">
+        <div class="wardens-grid">
+            <div class="warden-card">
+                <h3>Einstein Hall</h3>
+                <p><strong>Warden:</strong> Rahul Thakur</p>
+                <p><strong>Contact:</strong> <a href="tel:7008463765">7008463765</a></p>
+            </div>
+            <div class="warden-card">
+                <h3>Chanakya Hall</h3>
+                <p><strong>Warden:</strong> Anil Thakur</p>
+                <p><strong>Contact:</strong> <a href="tel:7986753212">7986753212</a></p>
+            </div>
+            <div class="warden-card">
+                <h3>Ivory Hall</h3>
+                <p><strong>Warden:</strong> Ravinder Kaur</p>
+                <p><strong>Contact:</strong> <a href="tel:9056954254">9056954254</a></p>
+            </div>
+            <div class="warden-card">
+                <h3>Rosewood Hall</h3>
+                <p><strong>Warden:</strong> Deejay Mam</p>
+                <p><strong>Contact:</strong> <a href="tel:8146060762">8146060762</a></p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
